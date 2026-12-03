@@ -3,7 +3,6 @@ name: android-game-studio
 description: Turn an Android game idea or existing game brief into one self-contained build-and-ship prompt for a coding orchestrator. Use for game concept coaching, finding the fun, mobile wireframes, 2D/3D or multiplayer prototypes, Android QA, and Play internal-testing handoff. The skill interviews the creator; the resulting prompt directs implementation.
 when_to_use: Use when the user wants to design, prototype, build, or ship an Android game, write a game build megaprompt, or coach a solo creator from idea to Google Play internal testing.
 argument-hint: "[game idea or path to brief]"
-allowed-tools: Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/compose.py" *)
 ---
 
 # Android Game Studio: prompt producer
@@ -32,15 +31,16 @@ Write a concise, project-specific Markdown brief in this order:
 
 - **Working title and player promise:** pitch, audience, session/context and Android input. Label provisional details.
 - **Decision ledger:** separate *confirmed*, *suggested, not approved*, and *open/conflicting*. Include product/business, technical, operational and creative constraints, the creator's available evidence/resources, any worker preference, and the **review authority**: either "creator pre-authorizes the director's recommendation at gates 1-2" or "creator decides gates 1-2" (default when unanswered). Preserve locked requirements and intended full scope from a long brief; move stretch items to a named later milestone rather than dropping them.
+- **Must-have table (long or locked briefs):** inside this same brief, map each locked requirement to its delivery milestone and the observable evidence that would satisfy it. Preserve quantities, exclusions and constraints: "motion-only combat | vertical slice | finish a fight without touch combat" is distinct from "20 original opponents | full release | roster count and playable differences." Cross-check the table against the source before delivery; flag conflicts instead of silently cutting or downgrading a must-have. Evidence here is planned, not collected.
 - **First bet, not a verdict:** give a concrete, falsifiable loop for this idea: cue -> player choice with a tradeoff -> perceptible feedback -> next changed decision. Name one possible source of voluntary replay, one way this could be boring or unfair, and the smallest contrasting variant that could expose it. Do not invent player observations. For an open-ended toy, use expression or discovery rather than forcing victory/defeat.
-- **Smallest honest experiment:** describe a scene, the essential input, a candidate audience observation and what is deliberately absent. Specify what a fake or solo stand-in would *not* prove. Propose a slice and one explicit scope cut that preserves the hook.
+- **Smallest honest experiment:** describe a scene, the essential input, and what is deliberately absent. Propose two separately observable signals: how a player shows they understand the interaction, and how they show it was worth doing. Choose an enjoyment signal that fits the genre; it need not be replay. Specify what a fake or solo stand-in would *not* prove. Propose a slice and one explicit scope cut that preserves the hook.
 - **Routing:** state which specialist tracks apply and why. Include conditionally if a serious candidate; say when to skip. Include particular legal/privacy, store, hardware, permission or cost decisions still needing the owner.
 
 Save the brief to a temporary UTF-8 file with the file-writing tool (outside the project, or in the session's artifact area), then run:
 
 `python3 "${CLAUDE_SKILL_DIR}/scripts/compose.py" --brief BRIEF_FILE --output OUTPUT_FILE`, adding `--track NAME` for each applicable track.
 
-The command path above is resolved by Claude Code; elsewhere, use `scripts/compose.py` relative to this skill's folder. Run it as one command with the brief passed by file, not piped or inlined, so the brief is never interpreted as shell code. The skill's pre-approval only covers that form, and only on the turn that invoked the skill; after an intake reply, the normal permission prompt applies. The script refuses to overwrite an existing file. Ask before passing `--force`, because the director may already be using that contract.
+The command path above is resolved by Claude Code; elsewhere, use `scripts/compose.py` relative to this skill's folder. Pass the brief as data, not shell code. Normal tool permissions apply; permission to run the script is not consent to replace a contract. If the destination exists, offer a new filename or ask the owner to confirm replacement of that exact path. Use `--force` only after that confirmation. Apply the same rule if writing the file manually.
 
 | Track | Include when |
 |---|---|

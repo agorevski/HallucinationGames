@@ -33,10 +33,12 @@ def main():
         ]
         output = "\n\n".join(parts) + "\n"
         if args.output:
-            if args.output.exists() and not args.force:
-                parser.exit(1, f"Refusing to overwrite {args.output}; pass --force to replace it.\n")
             args.output.parent.mkdir(parents=True, exist_ok=True)
-            args.output.write_text(output, encoding="utf-8")
+            try:
+                with args.output.open("w" if args.force else "x", encoding="utf-8") as destination:
+                    destination.write(output)
+            except FileExistsError:
+                parser.exit(1, f"Refusing to overwrite {args.output}; pass --force to replace it.\n")
         else:
             sys.stdout.write(output)
     except (OSError, UnicodeError) as error:
