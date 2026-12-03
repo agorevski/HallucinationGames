@@ -13,7 +13,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--brief", type=Path, help="UTF-8 Markdown; default: stdin")
     parser.add_argument("--track", choices=TRACKS, action="append", default=[])
-    parser.add_argument("--output", type=Path, help="Write prompt to UTF-8 file instead of stdout")
+    parser.add_argument("--output", type=Path, help="Write prompt to a new UTF-8 file instead of stdout")
+    parser.add_argument("--force", action="store_true", help="Allow --output to replace an existing file")
     args = parser.parse_args()
     try:
         brief = (args.brief.read_text(encoding="utf-8") if args.brief
@@ -32,6 +33,9 @@ def main():
         ]
         output = "\n\n".join(parts) + "\n"
         if args.output:
+            if args.output.exists() and not args.force:
+                parser.exit(1, f"Refusing to overwrite {args.output}; pass --force to replace it.\n")
+            args.output.parent.mkdir(parents=True, exist_ok=True)
             args.output.write_text(output, encoding="utf-8")
         else:
             sys.stdout.write(output)
