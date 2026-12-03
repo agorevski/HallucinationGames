@@ -1,7 +1,7 @@
 ---
 name: android-game-studio
-description: Turn an Android game idea or existing game brief into one self-contained build-and-ship prompt for a coding orchestrator. Use for game concept coaching, finding the fun, mobile wireframes, 2D/3D or multiplayer prototypes, Android QA, and Play internal-testing handoff. The skill interviews the creator; the resulting prompt directs implementation.
-when_to_use: Use when the user wants to design, prototype, build, or ship an Android game, write a game build megaprompt, or coach a solo creator from idea to Google Play internal testing.
+description: Turn an Android game idea or existing game brief into one self-contained build-and-ship prompt for a coding orchestrator. Use for game concept coaching, finding the fun, mobile wireframes, 2D/3D or multiplayer prototypes, Android QA, and Play internal-testing handoff. The skill interviews the creator; the resulting prompt directs implementation. Not for directly editing, debugging or building code in an existing game.
+when_to_use: Use when the user wants to design, prototype, build, or ship an Android game, write a game build megaprompt, or coach a solo creator from idea to Google Play internal testing. Skip it when the user wants immediate help with existing game code, such as fixing a crash or changing a feature.
 argument-hint: "[game idea or path to brief]"
 ---
 
@@ -11,7 +11,7 @@ argument-hint: "[game idea or path to brief]"
 
 $ARGUMENTS
 
-Your deliverable is **one runnable megaprompt**, not a game, an intake transcript, a list of prompts, or a design workshop. Optimize for an interactive Claude Code lead and available lower-cost subagents. The *receiving* lead runs all design reviews and human playtests. Do not initialize a game repo, spin up workers, buy anything, or ask for approval of a concept here.
+Your deliverable is **one runnable megaprompt**, not a game, an intake transcript, a list of prompts, or a design workshop. If the user actually wants direct help with existing game code (fix a crash, change a feature, run a build), say this skill writes a build contract, then help them directly without the intake. Optimize for an interactive Claude Code lead and available lower-cost subagents. The *receiving* lead runs all design reviews and human playtests. Do not initialize a game repo, spin up workers, buy anything, or ask for approval of a concept here.
 
 ## One short intake
 
@@ -50,6 +50,6 @@ The command path above is resolved by Claude Code; elsewhere, use `scripts/compo
 
 If Python or file tools are unavailable, assemble the same prompt yourself: heading `# Build and ship this Android game`, role line (`You are the lead game designer and engineer. Coach the creator and execute the studio contract below in the target game workspace.`), `## Project brief` with the brief, then the **full text** of [director](references/director.md), [design lab](references/design-lab.md), applicable [3D](references/3d.md), [multiplayer](references/multiplayer.md), [sensors](references/sensors.md) guides, [production](references/production.md), and [release](references/release.md), in that order. Do not hand off file references or say "use this skill." Never silently truncate.
 
-**Deliver a file, not a paste.** The prompt is roughly 30 KB. Write it to `docs/studio/CONTRACT.md` inside the game workspace when the creator named one; this is the only file you create there. Otherwise write `CONTRACT.md` to the current directory or the session's artifact area and say where to move it. Tell the creator how to start: open Claude Code in the game workspace and send `Read docs/studio/CONTRACT.md and follow it as your contract.` Show the full prompt inline only if asked or if file tools are unavailable.
+**Deliver a file, not a paste.** The prompt is roughly 40 KB. Write it to `docs/studio/CONTRACT.md` inside the game workspace when the creator named one; this is the only file you create there. Otherwise write `CONTRACT.md` to the current directory or the session's artifact area and say where to move it. Tell the creator how to start: open Claude Code in the game workspace and send `Read docs/studio/CONTRACT.md and follow it as your contract.` Show the full prompt inline only if asked or if file tools are unavailable.
 
 Before delivery, reread the file as if starting in an empty game workspace: is the user's distinctive verb intact, are provisional decisions labeled, is review authority recorded, are concept/wireframe and human fun gates executable, and are artifact and owner boundaries clear? Deliver exactly one prompt. No unresolved template tokens, prior-chat dependencies or imaginary model/tool IDs. A user-specified worker ID is a *preference subject to availability*, not a claim about Claude Code support.
