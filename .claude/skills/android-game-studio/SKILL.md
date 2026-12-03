@@ -1,6 +1,6 @@
 ---
 name: android-game-studio
-description: Turn an Android game idea or existing game brief into one self-contained build-and-ship prompt for a coding orchestrator. Use for game concept coaching, finding the fun, mobile wireframes, 2D/3D or multiplayer prototypes, Android QA, and Play internal-testing handoff. The skill interviews the creator; the resulting prompt directs implementation. Not for directly editing, debugging or building code in an existing game.
+description: Turn an Android game idea or existing game brief into one build-and-ship contract bundle (contract plus studio skills and worker roles) for a coding orchestrator. Use for game concept coaching, finding the fun, mobile wireframes, 2D/3D or multiplayer prototypes, Android QA, and Play internal-testing handoff. The skill interviews the creator; the resulting prompt directs implementation. Not for directly editing, debugging or building code in an existing game.
 when_to_use: Use when the user wants to design, prototype, build, or ship an Android game, write a game build megaprompt, or coach a solo creator from idea to Google Play internal testing. Skip it when the user wants immediate help with existing game code, such as fixing a crash or changing a feature.
 argument-hint: "[game idea or path to brief]"
 ---
@@ -11,7 +11,7 @@ argument-hint: "[game idea or path to brief]"
 
 $ARGUMENTS
 
-Your deliverable is **one runnable megaprompt**, not a game, an intake transcript, a list of prompts, or a design workshop. If the user actually wants direct help with existing game code (fix a crash, change a feature, run a build), say this skill writes a build contract, then help them directly without the intake. Optimize for an interactive Claude Code lead and available lower-cost subagents. The *receiving* lead runs all design reviews and human playtests. Do not initialize a game repo, spin up workers, buy anything, or ask for approval of a concept here.
+Your deliverable is **one contract bundle**: a runnable contract plus the studio kit (skills and worker roles) the director installs in the game workspace. It is not a game, an intake transcript, a list of prompts, or a design workshop. If the user actually wants direct help with existing game code (fix a crash, change a feature, run a build), say this skill writes a build contract, then help them directly without the intake. Optimize for an interactive Claude Code lead and available lower-cost subagents that preload the kit's skills. The *receiving* lead runs all design reviews and human playtests. Do not initialize a game repo, spin up workers, buy anything, or ask for approval of a concept here.
 
 ## One short intake
 
@@ -38,18 +38,22 @@ Write a concise, project-specific Markdown brief in this order:
 
 Save the brief to a temporary UTF-8 file with the file-writing tool (outside the project, or in the session's artifact area), then run:
 
-`python3 "${CLAUDE_SKILL_DIR}/scripts/compose.py" --brief BRIEF_FILE --output OUTPUT_FILE`, adding `--track NAME` for each applicable track.
+`python3 "${CLAUDE_SKILL_DIR}/scripts/compose.py" --brief BRIEF_FILE --bundle BUNDLE_DIR`, adding `--track NAME` for each applicable track.
 
-The command path above is resolved by Claude Code; elsewhere, use `scripts/compose.py` relative to this skill's folder. Pass the brief as data, not shell code. Normal tool permissions apply; permission to run the script is not consent to replace a contract. If the destination exists, offer a new filename or ask the owner to confirm replacement of that exact path. Use `--force` only after that confirmation. Apply the same rule if writing the file manually.
+`BUNDLE_DIR` is always `{root}/contracts/{idea-name}/`, where `{root}` is the root of the repository that contains this skill (`git rev-parse --show-toplevel` run from the skill's base directory) and `{idea-name}` is a short lowercase kebab-case slug of the working title (ASCII letters, digits and hyphens only, e.g. `counterpunch-club`). The script writes `CONTRACT.md`, `skills/` and `agents/` there and nothing else; do not write into the game workspace.
 
-| Track | Include when |
-|---|---|
-| `3d` | Spatial navigation, a 3D camera, assets or a demanding 3D renderer matters to the experience. |
-| `multiplayer` | Separate devices share state, asynchronously or in real time. Local pass-and-play alone doesn't need networking. |
-| `sensors` | Camera, tilt, location or another unusual physical input is part of the verb, not merely decoration. |
+The command path above is resolved by Claude Code; elsewhere, use `scripts/compose.py` relative to this skill's folder. Pass the brief as data, not shell code. Normal tool permissions apply; permission to run the script is not consent to replace a contract. If the bundle folder already holds a contract or kit, the script refuses: offer a different slug or ask the owner to confirm replacement of that exact folder's `CONTRACT.md`, `skills/` and `agents/`. Use `--force` only after that confirmation.
 
-If Python or file tools are unavailable, assemble the same prompt yourself: heading `# Build and ship this Android game`, role line (`You are the lead game designer and engineer. Coach the creator and execute the studio contract below in the target game workspace.`), `## Project brief` with the brief, then the **full text** of [director](references/director.md), [design lab](references/design-lab.md), applicable [3D](references/3d.md), [multiplayer](references/multiplayer.md), [sensors](references/sensors.md) guides, [production](references/production.md), and [release](references/release.md), in that order. Do not hand off file references or say "use this skill." Never silently truncate.
+| Track | Include when | Adds skill |
+|---|---|---|
+| `3d` | Spatial navigation, a 3D camera, assets or a demanding 3D renderer matters to the experience. | `studio-3d` |
+| `multiplayer` | Separate devices share state, asynchronously or in real time. Local pass-and-play alone doesn't need networking. | `studio-multiplayer` |
+| `sensors` | Camera, tilt, location or another unusual physical input is part of the verb, not merely decoration. | `studio-sensor-input` |
 
-**Deliver a file, not a paste.** The prompt is roughly 40 KB. Write it to `docs/studio/CONTRACT.md` inside the game workspace when the creator named one; this is the only file you create there. Otherwise write `CONTRACT.md` to the current directory or the session's artifact area and say where to move it. Tell the creator how to start: open Claude Code in the game workspace and send `Read docs/studio/CONTRACT.md and follow it as your contract.` Show the full prompt inline only if asked or if file tools are unavailable.
+Every bundle also carries the core skills (`studio-find-the-fun`, `studio-game-feel`, `studio-android-build`, `studio-qa-plan`, `studio-device-test`, `studio-assets`, `studio-release`) from [kit/skills/](kit/skills/) and the worker roles (`game-builder`, `game-tester`, `game-reviewer`, `asset-maker`) from [kit/agents/](kit/agents/). Track skills are added to the builder's and tester's preload lists automatically. Without `--bundle`, the script prints (or `--output` writes) one self-contained prompt with the kit appended inline; use that only for harnesses that can't take a folder.
 
-Before delivery, reread the file as if starting in an empty game workspace: is the user's distinctive verb intact, are provisional decisions labeled, is review authority recorded, are concept/wireframe and human fun gates executable, and are artifact and owner boundaries clear? Deliver exactly one prompt. No unresolved template tokens, prior-chat dependencies or imaginary model/tool IDs. A user-specified worker ID is a *preference subject to availability*, not a claim about Claude Code support.
+If Python is unavailable, assemble the bundle yourself: `CONTRACT.md` with heading `# Build and ship this Android game`, role line (`You are the lead game designer and engineer. Coach the creator and execute the studio contract below in the target game workspace.`), `## Project brief` with the brief, then the **full text** of [director](references/director.md), [production](references/production.md) and [kit](references/kit.md), an `### Install the kit` section, and the start instruction, all in the same form `compose.py` produces. Copy the kit folders unchanged except for the track preloads. Never silently truncate.
+
+**Deliver a folder, not a paste.** Tell the creator how to start: open Claude Code in the game workspace and send `Read <absolute path to CONTRACT.md> and follow it as your contract.` The director copies the contract to `docs/studio/CONTRACT.md` and installs the kit into the workspace's `.claude/`. Show the full contract inline only if asked or if file tools are unavailable.
+
+Before delivery, reread `CONTRACT.md` as if starting in an empty game workspace: is the user's distinctive verb intact, are provisional decisions labeled, is review authority recorded, are concept/wireframe and human fun gates executable, and are artifact and owner boundaries clear? Deliver exactly one bundle. No unresolved template tokens (the `NOT YET RECORDED` recipe fields in `studio-android-build` are intentional; the director fills them), prior-chat dependencies or imaginary model/tool IDs. A user-specified worker ID is a *preference subject to availability*, not a claim about Claude Code support.

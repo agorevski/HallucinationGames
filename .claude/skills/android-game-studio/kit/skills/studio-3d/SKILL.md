@@ -1,4 +1,11 @@
-## Specialist track: 3D on a phone
+---
+name: studio-3d
+description: Specialist procedure for 3D Android games - camera and touch interaction graybox, comparing camera/input schemes, frame-time budgets from a busy scene on a floor device, sustained thermal and memory measurement, and proving one final-quality asset through the full pipeline. Use when implementing or testing a 3D camera, 3D scene, 3D asset import, shaders or 3D rendering performance.
+---
+
+# 3D on a phone
+
+Use this alongside your ticket. Decisions that change the camera scheme, player promise or floor device belong to the lead; propose them, don't make them. Report measurements with device, build and method, as `studio-android-build` requires.
 
 Prove the camera and touch interaction together. Graybox one encounter at real world scale, with a near and far landmark, an occluder, and a moving target if relevant. Compare two camera/input choices on the same task (e.g. fixed follow vs player orbit); test whether a novice can predict direction and depth without fighting a second virtual stick. Consider auto-framing, left-handed controls, adjustable sensitivity, reduced camera motion and a motion-sickness-safe option. Check legibility on the actual small screen before improving shaders.
 

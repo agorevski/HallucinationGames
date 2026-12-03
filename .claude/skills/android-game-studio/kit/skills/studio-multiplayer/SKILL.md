@@ -1,4 +1,11 @@
-## Specialist track: networked play
+---
+name: studio-multiplayer
+description: Specialist procedure for networked Android play - social verb and topology choices, authority and replicated state, a two-independent-client walking skeleton, reconnect/duplicate/version-mismatch/host-loss tests under healthy and lossy networks, and real-partner playtests. Use when implementing or testing sessions, joining, state sync, turn exchange, matchmaking, relays or servers.
+---
+
+# Networked play
+
+Topology, hosting, accounts, public interaction and any recurring cost are **lead and owner decisions**. Workers implement and test the approved design and pause before provisioning anything. A LAN run, two windows on one machine, or a bot partner is a simulation; label it that way.
 
 Name the social verb (coordinate, outguess, build together), player count, simultaneous vs asynchronous turns, private invite vs public discovery, and internet vs LAN requirement. Draw two players' first-session flows side by side. What useful thing can each do that the other cannot? What happens if a partner is late, disappears or finishes a turn while the other phone sleeps? Don't add accounts, public chat or live hosting without product need and owner consent. If public interaction is proposed, budget for age suitability, block/report, moderation and ongoing operations before approving it.
 
