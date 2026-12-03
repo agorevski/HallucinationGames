@@ -13,6 +13,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--brief", type=Path, help="UTF-8 Markdown; default: stdin")
     parser.add_argument("--track", choices=TRACKS, action="append", default=[])
+    parser.add_argument("--output", type=Path, help="Write prompt to UTF-8 file instead of stdout")
     args = parser.parse_args()
     try:
         brief = (args.brief.read_text(encoding="utf-8") if args.brief
@@ -29,9 +30,13 @@ def main():
             *((REFERENCES / (name + ".md")).read_text(encoding="utf-8").strip()
               for name in guides),
         ]
+        output = "\n\n".join(parts) + "\n"
+        if args.output:
+            args.output.write_text(output, encoding="utf-8")
+        else:
+            sys.stdout.write(output)
     except (OSError, UnicodeError) as error:
         parser.exit(1, f"Could not assemble the prompt: {error}\n")
-    print("\n\n".join(parts))
 
 
 if __name__ == "__main__":
